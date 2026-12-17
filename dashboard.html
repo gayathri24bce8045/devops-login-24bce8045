@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Welcome to Dashboard</h2>
+
+        <p id="welcome"></p>
+
+        <a href="profile.html">My Profile</a>
+        <br><br>
+        <a href="about.html">About</a>
+        <br><br>
+
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <script>
+        let name = sessionStorage.getItem("name");
+
+        if (!name) {
+            window.location.href = "index.html";
+        } else {
+            document.getElementById("welcome").textContent =
+                "Welcome, " + name;
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
